@@ -1,0 +1,623 @@
+[
+ {
+  "name": "one person may hold both keys",
+  "from": "  assert(t.organiser != t.auditor, \"organiser and auditor must be two keys\");\n",
+  "to": ""
+ },
+ {
+  "name": "a limit of 9 is allowed",
+  "from": "t.maxEach >= 10",
+  "to": "t.maxEach >= 9"
+ },
+ {
+  "name": "a limit of 10 is refused",
+  "from": "t.maxEach >= 10",
+  "to": "t.maxEach > 10"
+ },
+ {
+  "name": "the goal may be 2 times plus 3",
+  "from": "t.maxEach * 2 + 4,",
+  "to": "t.maxEach * 2 + 3,"
+ },
+ {
+  "name": "the goal may be low",
+  "from": "  assert(t.goal >= t.maxEach * 2 + 4, \"the goal must be at least 2 times the limit per person, plus 4\");\n",
+  "to": ""
+ },
+ {
+  "name": "the goal may be 3 times plus 1",
+  "from": "t.goal <= t.maxEach * 3",
+  "to": "t.goal <= t.maxEach * 3 + 1"
+ },
+ {
+  "name": "the goal may not be 3 times",
+  "from": "t.goal <= t.maxEach * 3",
+  "to": "t.goal < t.maxEach * 3"
+ },
+ {
+  "name": "the constructor checks nothing",
+  "from": "constructor(t: Terms) {\n  checkTerms(disclose(t));\n",
+  "to": "constructor(t: Terms) {\n"
+ },
+ {
+  "name": "openRound does not check the terms",
+  "from": "  const t = terms;\n  checkTerms(t);\n  assert(roleId(secret()) == t.organiser",
+  "to": "  const t = terms;\n  assert(roleId(secret()) == t.organiser"
+ },
+ {
+  "name": "anybody can open a round",
+  "from": "  assert(roleId(secret()) == t.organiser, \"only the organiser\");\n",
+  "to": ""
+ },
+ {
+  "name": "the auditor opens rounds",
+  "from": "roleId(secret()) == t.organiser",
+  "to": "roleId(secret()) == t.auditor"
+ },
+ {
+  "name": "a round can be opened over a running one",
+  "from": "    assert(last.answer != Answer.none || blockTimeGte(last.proveBy), \"a round is running\");\n",
+  "to": ""
+ },
+ {
+  "name": "an answer does not free the next round",
+  "from": "last.answer != Answer.none || blockTimeGte(last.proveBy)",
+  "to": "blockTimeGte(last.proveBy)"
+ },
+ {
+  "name": "silence blocks the next round for ever",
+  "from": "last.answer != Answer.none || blockTimeGte(last.proveBy)",
+  "to": "last.answer != Answer.none"
+ },
+ {
+  "name": "the next round may open at closeAt",
+  "from": "blockTimeGte(last.proveBy)",
+  "to": "blockTimeGte(last.closeAt)"
+ },
+ {
+  "name": "the next round opens a second late",
+  "from": "blockTimeGte(last.proveBy)",
+  "to": "blockTimeGt(last.proveBy)"
+ },
+ {
+  "name": "closeAt may be now",
+  "from": "c >= 3600 ? c - 3600 : 0",
+  "to": "c"
+ },
+ {
+  "name": "closeAt exactly an hour away is refused",
+  "from": "blockTimeLte((c >= 3600",
+  "to": "blockTimeLt((c >= 3600"
+ },
+ {
+  "name": "no time to prove",
+  "from": "  assert(p >= c + 3600, \"proveBy must be at least an hour after closeAt\");\n",
+  "to": ""
+ },
+ {
+  "name": "an hour to prove is refused",
+  "from": "p >= c + 3600",
+  "to": "p > c + 3600"
+ },
+ {
+  "name": "a second under an hour to prove",
+  "from": "p >= c + 3600",
+  "to": "p + 1 >= c + 3600"
+ },
+ {
+  "name": "a round can last for ever",
+  "from": "  assert(blockTimeGte((p >= 5184000 ? p - 5184000 : 0) as Uint<64>), \"a round can last 60 days at most\");\n",
+  "to": ""
+ },
+ {
+  "name": "60 days exactly is refused",
+  "from": "blockTimeGte((p >= 5184000",
+  "to": "blockTimeGt((p >= 5184000"
+ },
+ {
+  "name": "61 days",
+  "from": "p >= 5184000 ? p - 5184000 : 0",
+  "to": "p >= 5270400 ? p - 5270400 : 0"
+ },
+ {
+  "name": "an empty name is allowed",
+  "from": "    assert(names[i] != default<Bytes<32>>, \"a name is empty\");\n",
+  "to": ""
+ },
+ {
+  "name": "a name twice is allowed",
+  "from": "    for (const j of 0..8) { assert(i >= j || names[i] != names[j], \"a name is there twice\"); }\n",
+  "to": ""
+ },
+ {
+  "name": "only neighbours are compared",
+  "from": "i >= j ||",
+  "to": "i + 1 != j ||"
+ },
+ {
+  "name": "the last place may repeat a name",
+  "from": "i >= j ||",
+  "to": "i >= j || j == 7 ||"
+ },
+ {
+  "name": "the last place gets no name",
+  "from": "    people.insert(i, names[i]);\n",
+  "to": "    if (i < 7) { people.insert(i, names[i]); }\n"
+ },
+ {
+  "name": "old seals stay in the next round",
+  "from": "    seals.insert(i, default<Bytes<32>>);\n",
+  "to": "    if (n0 == 0) { seals.insert(i, default<Bytes<32>>); }\n",
+  "from2": "  const names = disclose(who);\n",
+  "to2": "  const names = disclose(who);\n  const n0 = number;\n"
+ },
+ {
+  "name": "the places are not filled",
+  "from": "    seals.insert(i, default<Bytes<32>>);\n",
+  "to": "    seals.remove(i);\n",
+  "from2": "  const was = seals.lookup(p);\n",
+  "to2": "  const was = seals.member(p) ? seals.lookup(p) : default<Bytes<32>>;\n",
+  "from3": "  const was = seals.lookup(place);\n",
+  "to3": "  const was = seals.member(place) ? seals.lookup(place) : default<Bytes<32>>;\n"
+ },
+ {
+  "name": "the round number stands still",
+  "from": "  number = n;\n",
+  "to": "  number = 1;\n"
+ },
+ {
+  "name": "the record has another number",
+  "from": "Round { number: n, people: ppl",
+  "to": "Round { number: number, people: ppl"
+ },
+ {
+  "name": "about forgets the terms",
+  "from": "t, n, who, closeAt, proveBy, self]);",
+  "to": "default<Terms>, n, who, closeAt, proveBy, self]);"
+ },
+ {
+  "name": "about forgets the number",
+  "from": "t, n, who, closeAt, proveBy, self]);",
+  "to": "t, 0, who, closeAt, proveBy, self]);"
+ },
+ {
+  "name": "about forgets the people",
+  "from": "t, n, who, closeAt, proveBy, self]);",
+  "to": "t, n, default<Bytes<32>>, closeAt, proveBy, self]);"
+ },
+ {
+  "name": "about forgets closeAt",
+  "from": "t, n, who, closeAt, proveBy, self]);",
+  "to": "t, n, who, 0, proveBy, self]);"
+ },
+ {
+  "name": "about forgets proveBy",
+  "from": "t, n, who, closeAt, proveBy, self]);",
+  "to": "t, n, who, closeAt, 0, self]);"
+ },
+ {
+  "name": "a change before any round",
+  "from": "  const p = disclose(place);\n  assert(number > 0, \"no round has been opened\");\n",
+  "to": "  const p = disclose(place);\n"
+ },
+ {
+  "name": "a ninth place",
+  "from": "  assert(p < 8, \"there are 8 places, 0 to 7\");\n",
+  "to": ""
+ },
+ {
+  "name": "changes after the close",
+  "from": "  assert(blockTimeLt(r.closeAt), \"the round has closed\");\n",
+  "to": ""
+ },
+ {
+  "name": "changes until proveBy",
+  "from": "blockTimeLt(r.closeAt)",
+  "to": "blockTimeLt(r.proveBy)"
+ },
+ {
+  "name": "a change a second late",
+  "from": "blockTimeLt(r.closeAt)",
+  "to": "blockTimeLte(r.closeAt)"
+ },
+ {
+  "name": "anybody can change any place",
+  "from": "  assert(nameOf(secret(), r.number, self) == people.lookup(p), \"not your place in this round\");\n",
+  "to": ""
+ },
+ {
+  "name": "a name works in every round",
+  "from": "[pad(32, \"meter:name:v1\"), sk, n, self]",
+  "to": "[pad(32, \"meter:name:v1\"), sk, 0, self]"
+ },
+ {
+  "name": "a name works in every contract",
+  "from": "[pad(32, \"meter:name:v1\"), sk, n, self]",
+  "to": "[pad(32, \"meter:name:v1\"), sk, n, default<Bytes<32>>]"
+ },
+ {
+  "name": "a first change can start from anything",
+  "from": "assert(old.amount == 0, \"nothing is sealed here yet\");",
+  "to": "assert(old.amount >= 0, \"nothing is sealed here yet\");"
+ },
+ {
+  "name": "the old amount is not checked",
+  "from": "assert(sealOf(old, p, r.number, self) == was, \"that is not what is sealed here\");",
+  "to": "assert(old.amount >= 0, \"that is not what is sealed here\");"
+ },
+ {
+  "name": "out more than is in",
+  "from": "  assert(!out || by <= old.amount, \"you can't take out more than you have in\");\n",
+  "to": ""
+ },
+ {
+  "name": "nobody can take all out",
+  "from": "!out || by <= old.amount",
+  "to": "!out || by < old.amount"
+ },
+ {
+  "name": "no limit per person",
+  "from": "  assert(after <= top, \"that is over the limit per person\");\n",
+  "to": "  assert(after <= 18446744073709551615, \"that is over the limit per person\");\n"
+ },
+ {
+  "name": "one over the limit",
+  "from": "after <= top",
+  "to": "after <= top + 1"
+ },
+ {
+  "name": "the limit itself is refused",
+  "from": "after <= top",
+  "to": "after < top"
+ },
+ {
+  "name": "taking out adds",
+  "from": "out ? (old.amount - (by <= old.amount ? by : 0)) : old.amount + by",
+  "to": "old.amount + by"
+ },
+ {
+  "name": "putting in replaces",
+  "from": "(by <= old.amount ? by : 0)) : old.amount + by",
+  "to": "(by <= old.amount ? by : 0)) : by + 0"
+ },
+ {
+  "name": "the change itself is sealed, not the new amount",
+  "from": "amount: after as Uint<64>",
+  "to": "amount: by"
+ },
+ {
+  "name": "the seal keeps its old random part",
+  "from": "nonce: fresh()",
+  "to": "nonce: old.nonce"
+ },
+ {
+  "name": "the direction is public",
+  "from": "  const s = step();\n  const out = s[0];\n",
+  "to": "  const s = step();\n  const out = disclose(s[0]);\n  if (out) { number = number; }\n"
+ },
+ {
+  "name": "the seal is an open amount",
+  "from": "  const seal = sealOf(Opening { nonce: fresh(), amount: after as Uint<64> }, p, r.number, self);",
+  "to": "  const seal = disclose(sealOf(Opening { nonce: default<Bytes<32>>, amount: after as Uint<64> }, p, r.number, self));"
+ },
+ {
+  "name": "a seal fits every place",
+  "from": "o.amount, place, n, self], o.nonce",
+  "to": "o.amount, 0, n, self], o.nonce"
+ },
+ {
+  "name": "a seal fits every round",
+  "from": "o.amount, place, n, self], o.nonce",
+  "to": "o.amount, place, 0, self], o.nonce"
+ },
+ {
+  "name": "a seal fits every contract",
+  "from": "o.amount, place, n, self], o.nonce",
+  "to": "o.amount, place, n, default<Bytes<32>>], o.nonce"
+ },
+ {
+  "name": "a seal without its amount",
+  "from": "o.amount, place, n, self], o.nonce",
+  "to": "0, place, n, self], o.nonce"
+ },
+ {
+  "name": "anybody can prove",
+  "from": "  assert(roleId(secret()) == terms.auditor, \"only the auditor\");\n",
+  "to": ""
+ },
+ {
+  "name": "the organiser proves",
+  "from": "roleId(secret()) == terms.auditor",
+  "to": "roleId(secret()) == terms.organiser"
+ },
+ {
+  "name": "a second proof is allowed",
+  "from": "  assert(r.answer == Answer.none, \"this round has its answer\");\n",
+  "to": ""
+ },
+ {
+  "name": "prove before the close",
+  "from": "  assert(blockTimeGte(r.closeAt), \"the round is still open\");\n",
+  "to": ""
+ },
+ {
+  "name": "prove a second late",
+  "from": "blockTimeGte(r.closeAt)",
+  "to": "blockTimeGt(r.closeAt)"
+ },
+ {
+  "name": "prove after proveBy",
+  "from": "  assert(blockTimeLt(r.proveBy), \"too late to prove\");\n",
+  "to": ""
+ },
+ {
+  "name": "prove at proveBy",
+  "from": "blockTimeLt(r.proveBy)",
+  "to": "blockTimeLte(r.proveBy)"
+ },
+ {
+  "name": "the sum forgets place 0",
+  "from": "  const reached = disclose(a0 +",
+  "to": "  const reached = disclose(0 +"
+ },
+ {
+  "name": "the sum forgets place 1",
+  "from": " + a1 + a2",
+  "to": " + a2"
+ },
+ {
+  "name": "the sum forgets place 2",
+  "from": " + a2 + a3",
+  "to": " + a3"
+ },
+ {
+  "name": "the sum forgets place 3",
+  "from": " + a3 + a4",
+  "to": " + a4"
+ },
+ {
+  "name": "the sum forgets place 4",
+  "from": " + a4 + a5",
+  "to": " + a5"
+ },
+ {
+  "name": "the sum forgets place 5",
+  "from": " + a5 + a6",
+  "to": " + a6"
+ },
+ {
+  "name": "the sum forgets place 6",
+  "from": " + a6 + a7",
+  "to": " + a7"
+ },
+ {
+  "name": "the sum forgets place 7",
+  "from": " + a7 >= goal",
+  "to": " >= goal"
+ },
+ {
+  "name": "place 0 is not counted as a person",
+  "from": "hasAny(a0)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 1 is not counted as a person",
+  "from": "hasAny(a1)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 2 is not counted as a person",
+  "from": "hasAny(a2)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 3 is not counted as a person",
+  "from": "hasAny(a3)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 4 is not counted as a person",
+  "from": "hasAny(a4)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 5 is not counted as a person",
+  "from": "hasAny(a5)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 6 is not counted as a person",
+  "from": "hasAny(a6)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 7 is not counted as a person",
+  "from": "hasAny(a7)",
+  "to": "hasAny(0)"
+ },
+ {
+  "name": "place 0 is opened as place 1",
+  "from": "amountAt(0, all[0]",
+  "to": "amountAt(1, all[1]"
+ },
+ {
+  "name": "place 1 is opened as place 2",
+  "from": "amountAt(1, all[1]",
+  "to": "amountAt(2, all[2]"
+ },
+ {
+  "name": "place 2 is opened as place 3",
+  "from": "amountAt(2, all[2]",
+  "to": "amountAt(3, all[3]"
+ },
+ {
+  "name": "place 3 is opened as place 4",
+  "from": "amountAt(3, all[3]",
+  "to": "amountAt(4, all[4]"
+ },
+ {
+  "name": "place 4 is opened as place 5",
+  "from": "amountAt(4, all[4]",
+  "to": "amountAt(5, all[5]"
+ },
+ {
+  "name": "place 5 is opened as place 6",
+  "from": "amountAt(5, all[5]",
+  "to": "amountAt(6, all[6]"
+ },
+ {
+  "name": "place 6 is opened as place 7",
+  "from": "amountAt(6, all[6]",
+  "to": "amountAt(7, all[7]"
+ },
+ {
+  "name": "place 7 is opened as place 0",
+  "from": "amountAt(7, all[7]",
+  "to": "amountAt(0, all[0]"
+ },
+ {
+  "name": "4 people are enough",
+  "from": "with_ >= 5",
+  "to": "with_ >= 4"
+ },
+ {
+  "name": "6 people are needed",
+  "from": "with_ >= 5",
+  "to": "with_ >= 6"
+ },
+ {
+  "name": "nobody counts people",
+  "from": "  assert(with_ >= 5, \"fewer than 5 people have something in: no answer\");\n",
+  "to": ""
+ },
+ {
+  "name": "the goal itself is not enough",
+  "from": "a7 >= goal",
+  "to": "a7 > goal"
+ },
+ {
+  "name": "one under the goal is enough",
+  "from": "a7 >= goal",
+  "to": "a7 + 1 >= goal"
+ },
+ {
+  "name": "yes and no are swapped",
+  "from": "reached ? Answer.met : Answer.notMet",
+  "to": "reached ? Answer.notMet : Answer.met"
+ },
+ {
+  "name": "always yes",
+  "from": "reached ? Answer.met : Answer.notMet",
+  "to": "Answer.met"
+ },
+ {
+  "name": "an empty place counts as a person",
+  "from": "return a > 0 ? 1 : 0;",
+  "to": "return a >= 0 ? 1 : 0;"
+ },
+ {
+  "name": "the auditor can say any amount",
+  "from": "  assert(sealOf(o, place, n, self) == was, \"an opening is not what is sealed at its place\");\n",
+  "to": ""
+ },
+ {
+  "name": "an untouched place counts what the auditor says",
+  "from": "  if (was == default<Bytes<32>>) { return 0; }\n  assert(sealOf(o, place, n, self) == was,",
+  "to": "  if (was == default<Bytes<32>>) { return o.amount; }\n  assert(sealOf(o, place, n, self) == was,"
+ },
+ {
+  "name": "the answer moves proveBy",
+  "from": "proveBy: r.proveBy, answer: reached",
+  "to": "proveBy: r.closeAt, answer: reached"
+ },
+ {
+  "name": "outcome does not check the terms",
+  "from": "  const t = terms;\n  checkTerms(t);\n  const about",
+  "to": "  const t = terms;\n  const about"
+ },
+ {
+  "name": "outcome believes the record",
+  "from": "aboutOf(t, r.number, r.people, r.closeAt, r.proveBy, kernel.self().bytes) == about && ",
+  "to": ""
+ },
+ {
+  "name": "outcome believes a planted unproven",
+  "from": " && r.answer != Answer.unproven",
+  "to": ""
+ },
+ {
+  "name": "silence is a no",
+  "from": "silent ? Answer.unproven",
+  "to": "silent ? Answer.notMet"
+ },
+ {
+  "name": "silence is not final",
+  "from": "final: silent || r.answer != Answer.none",
+  "to": "final: r.answer != Answer.none"
+ },
+ {
+  "name": "an answer is not final before proveBy",
+  "from": "final: silent || r.answer != Answer.none",
+  "to": "final: blockTimeGte(r.proveBy)"
+ },
+ {
+  "name": "always final",
+  "from": "final: silent || r.answer != Answer.none",
+  "to": "final: true"
+ },
+ {
+  "name": "silence starts at closeAt",
+  "from": "r.answer == Answer.none && blockTimeGte(r.proveBy)",
+  "to": "r.answer == Answer.none && blockTimeGte(r.closeAt)"
+ },
+ {
+  "name": "silence starts a second late",
+  "from": "r.answer == Answer.none && blockTimeGte(r.proveBy)",
+  "to": "r.answer == Answer.none && blockTimeGt(r.proveBy)"
+ },
+ {
+  "name": "silence beats an answer",
+  "from": "r.answer == Answer.none && blockTimeGte(r.proveBy)",
+  "to": "blockTimeGte(r.proveBy)"
+ },
+ {
+  "name": "outcome names a winner",
+  "from": "who: default<Bytes<32>>, final",
+  "to": "who: r.people, final"
+ },
+ {
+  "name": "endsBy is closeAt",
+  "from": "endsBy: r.proveBy",
+  "to": "endsBy: r.closeAt"
+ },
+ {
+  "name": "an unknown id gets the latest round",
+  "from": "  const about = disclose(id);\n",
+  "to": "  const about = rounds.member(disclose(id)) ? disclose(id) : live;\n"
+ },
+ {
+  "name": "an unknown id is refused",
+  "from": "return default<Verdict>;",
+  "to": "assert(false, \"unknown\"); return default<Verdict>;"
+ },
+ {
+  "name": "the goal must be 2 times plus 5",
+  "from": "t.maxEach * 2 + 4,",
+  "to": "t.maxEach * 2 + 5,"
+ },
+ {
+  "name": "about forgets the contract",
+  "from": "t, n, who, closeAt, proveBy, self]);",
+  "to": "t, n, who, closeAt, proveBy, default<Bytes<32>>]);"
+ },
+ {
+  "name": "old random bytes are fine",
+  "from": "  assert(seal != was, \"take new random bytes for every change\");",
+  "to": "  "
+ },
+ {
+  "name": "closeAt may be a second under an hour away",
+  "from": "(c >= 3600 ? c - 3600 : 0)",
+  "to": "(c >= 3600 ? c - 3599 : 0)"
+ }
+]

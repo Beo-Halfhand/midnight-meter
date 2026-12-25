@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: Apache-2.0
+// verdict@1: the shape of an answer. Any contract that answers a question can offer it, and any contract that waits for an
+// answer can ask for it, without knowing each other. Inspector offers it; a Meter round fits it as it is.
+//
+//   circuit outcome(id: Bytes<32>): Verdict      no witness, changes nothing
+//
+//   about   what was asked: a hash of every term that matters (rules, goal, keys, dates). An answer whose `about` isn't the one
+//           you expect is no answer. For an id it doesn't know, a contract returns the empty verdict (all zero)
+//   answer  none: nobody has answered yet. unproven: the time to answer ran out; it is not a "no" and never becomes a "yes"
+//   who     who won, for a question with several candidates. Zero: the question had none. A pot that can't pay by name must not
+//           wait for a question that names one
+//   final   true: `answer` can never change again. While it is false the answer is only what has been said so far: pay nothing on it
+//   endsBy  the answer is final from this moment at the latest, or anybody can make it final with one call. Never moves later: the
+//           contract that answers promises this, the asker can't check it
+//
+// What it does not say: whose code is at the address, and who can change it. The asker checks that before it relies on it.
+// A changed field, order or meaning is a new shape (verdict@2), never an edit here: the caller's copy must match exactly.
+pragma language_version >= 0.29;
+module Verdict1 {
+  import CompactStandardLibrary;
+  export enum Answer { none, met, notMet, unproven }
+  export struct Verdict { about: Bytes<32>; answer: Answer; who: Bytes<32>; final: Boolean; endsBy: Uint<64>; }
+}

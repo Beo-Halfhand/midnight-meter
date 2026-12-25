@@ -1,0 +1,4 @@
+// An old-format key for run/check-run.mjs: any circuit, built with an older compiler (0.31.1).
+import CompactStandardLibrary;
+export ledger n: Counter;
+export circuit bump(): [] { n.increment(1); }

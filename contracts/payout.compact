@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+// Payout 0.1: one pot that waits for one final answer. It asks any contract that offers verdict@1 (Inspector, later a Meter
+// round). Money comes in once, the exact amount, and leaves once, to one of two addresses fixed at deployment.
+//
+//   fund      anybody, once, while the question has no answer
+//   release   anybody: the answer is final and met. The pot goes to the beneficiary
+//   refund    anybody: the answer is final and notMet or unproven. The pot goes back to the sponsor
+//   backstop  anybody, from backstopAt on: the pot goes back to the sponsor without asking anyone, so the money gets out even
+//             if the judge contract stops answering
+//
+// These four circuits hold no key. But the chain lets a deployer add a fifth circuit that empties the pot, or keep a maintenance
+// key and add one later, and no contract can see that about itself or about the judge. So before funding, check both
+// contracts from outside: exactly the published circuits and keys, and nobody who can change them (lib/check.mjs).
+// A question that names a winner (`who`) doesn't fit this pot: neither release nor refund would run on "met", only backstop.
+pragma language_version >= 0.29;
+import CompactStandardLibrary;
+import "./Verdict1";
+export { Answer, Verdict };
+
+contract Judge { circuit outcome(id: Bytes<32>): Verdict; }
+
+export enum State { waiting, funded, paid, refunded }
+
+export sealed ledger judge: Judge;
+export sealed ledger caseId: Bytes<32>;         // what to ask for
+export sealed ledger about: Bytes<32>;          // what the answer must be about
+export sealed ledger amount: Uint<64>;          // the exact amount, in the smallest unit of the native token
+export sealed ledger beneficiary: UserAddress;
+export sealed ledger sponsor: UserAddress;
+export sealed ledger backstopAt: Uint<64>;
+export ledger state: State;
+
+// 604,800 s = 7 days to collect after the last possible answer. 34,560,000 s = 400 days, the longest a pot may be locked.
+export pure circuit checkSetup(a: Uint<64>, q: Bytes<32>, to: UserAddress, back: UserAddress): [] {
+  assert(a > 0, "the amount must be above zero");
+  assert(q != default<Bytes<32>>, "the pot must say what the answer is about");
+  assert(to != back, "the beneficiary and the sponsor must be two addresses");
+  assert(to != default<UserAddress> && back != default<UserAddress>, "an address is empty");
+}
+
+constructor(j: Judge, id: Bytes<32>, q: Bytes<32>, a: Uint<64>, to: UserAddress, back: UserAddress, last: Uint<64>) {
+  checkSetup(disclose(a), disclose(q), disclose(to), disclose(back));
+  judge = disclose(j);
+  caseId = disclose(id);
+  about = disclose(q);
+  amount = disclose(a);
+  beneficiary = disclose(to);
+  sponsor = disclose(back);
+  backstopAt = disclose(last);
+}
+
+circuit ask(): Verdict {
+  const v = judge.outcome(caseId);
+  assert(v.about == about, "the answer is about another question");
+  return v;
+}
+
+circuit pay(to: UserAddress, end: State): [] {
+  assert(state == State.funded, "there is no money in this pot");
+  state = end;
+  sendUnshielded(nativeToken(), amount as Uint<128>, right<ContractAddress, UserAddress>(to));
+}
+
+// The chain does not run the constructor, so the way in checks everything again. The ways out don't.
+export circuit fund(): [] {
+  assert(state == State.waiting, "this pot has had its money");
+  checkSetup(amount, about, beneficiary, sponsor);
+  const v = ask();
+  assert(v.answer == Answer.none && !v.final, "there is already an answer, or the time to answer is over");
+  assert(blockTimeLt(v.endsBy), "the time to answer is over");   // a judge that waits for a call to end a silent question
+  assert(backstopAt >= v.endsBy + 604800, "backstopAt must be at least 7 days after the last possible answer");
+  assert(blockTimeGte((backstopAt >= 34560000 ? backstopAt - 34560000 : 0) as Uint<64>), "backstopAt is more than 400 days away");
+  receiveUnshielded(nativeToken(), amount as Uint<128>);
+  state = State.funded;
+}
+
+export circuit release(): [] {
+  const v = ask();
+  assert(v.final, "the answer is not final");
+  assert(v.answer == Answer.met, "the answer is not met");
+  assert(v.who == default<Bytes<32>>, "the answer names a winner, and this pot has one beneficiary");
+  pay(beneficiary, State.paid);
+}
+
+export circuit refund(): [] {
+  const v = ask();
+  assert(v.final, "the answer is not final");
+  assert(v.answer == Answer.notMet || v.answer == Answer.unproven, "the answer is not against paying");
+  pay(sponsor, State.refunded);
+}
+
+export circuit backstop(): [] {
+  assert(blockTimeGte(backstopAt), "backstopAt has not come yet");
+  pay(sponsor, State.refunded);
+}

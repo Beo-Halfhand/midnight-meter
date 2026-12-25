@@ -1,0 +1,19 @@
+{
+  "name": "meter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Meter 0.1: eight people, amounts nobody else sees, and one public yes or no on Midnight. Ran on Preview. Not for real money.",
+  "license": "Apache-2.0",
+  "author": "Beo Halfhand",
+  "engines": { "node": ">=22.12" },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.22.0",
+    "@midnightntwrk/zkir-v3": "3.2.1",
+    "@midnightntwrk/ledger-v9": "1.0.2",
+    "@midnightntwrk/midnight-js-http-client-proof-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-node-zk-config-provider": "6.0.0",
+    "@midnightntwrk/midnight-js-types": "6.0.0",
+    "@midnightntwrk/wallet-sdk-prover-client": "2.0.1"
+  }
+}

@@ -1,0 +1,106 @@
+[22:10:23Z] Preview · 0 journal lines
+Preview: node rpc.preview.midnight.network · indexer indexer.preview.midnight.network · proof server 127.0.0.1:6300
+wallet restored (2026-12-24T22:10:21.877Z), catching up…
+synced in 6s · tNIGHT 5000 · DUST 0.000 · NIGHT coins 1 (registered for DUST 0) · state saved
+[22:10:29Z] registering for DUST: tNIGHT 5000 · DUST 0.000 · NIGHT coins 1 (registered for DUST 0)
+[22:10:50Z] wallet · register for DUST: SUCCESS in block 686518 · fee 0.288 DUST · 715 bytes
+[22:10:50Z] reached · deploy Meter at 834c53ef08cde31f65be2aeec362b79c207fa62fe568217ac91401e85013184e
+[22:11:09Z] reached · deploy Meter: SUCCESS in block 686521 · fee 5.560 DUST · 12657 bytes
+[22:11:10Z] reached · openRound, closes 23:25:54Z
+[22:11:33Z] reached · openRound: SUCCESS in block 686525 · fee 0.436 DUST · 10374 bytes
+[22:11:34Z] the first Meter is on the chain, nobody can change it, and the checker finds nothing wrong
+[22:11:38Z] forged change by a stranger: refused by the node, as it should be: 1010 Invalid Transaction | "Custom error: 115"
+[22:11:39Z] the first Meter is on the chain, nobody can change it, and the checker finds nothing wrong
+[22:11:43Z] forged by wiping a proof: refused by the node, as it should be: 1010 Invalid Transaction | "Custom error: 115"
+[22:11:43Z] reached · deploy Payout at 70ee900fb49985f2f5cea0d2653c4df50ac99f84bf376f91aa2a7ee5c911a75d
+[22:12:02Z] reached · deploy Payout: SUCCESS in block 686530 · fee 4.067 DUST · 9728 bytes
+[22:12:04Z] reached · checker: nothing wrong with this pair, and it notices a wrong amount
+[22:12:04Z] reached · fund (answer none, pot waiting)
+[22:12:28Z] reached · fund: SUCCESS in block 686534 · fee 0.438 DUST · 14913 bytes
+[22:12:30Z] reached · change 1 by a person at place 1 (answer none, pot funded)
+[22:12:50Z] reached · change 1: SUCCESS in block 686538 · fee 0.309 DUST · 12796 bytes
+[22:12:51Z] reached · change 2 by a person at place 5 (answer none, pot funded)
+[22:13:15Z] reached · change 2: SUCCESS in block 686542 · fee 0.230 DUST · 9783 bytes
+[22:13:17Z] reached · change 3 by a person at place 4 (answer none, pot funded)
+[22:13:37Z] reached · change 3: SUCCESS in block 686546 · fee 0.230 DUST · 9783 bytes
+[22:13:38Z] reached · change 4 by a person at place 3 (answer none, pot funded)
+[22:14:03Z] reached · change 4: SUCCESS in block 686550 · fee 0.230 DUST · 9783 bytes
+[22:14:04Z] reached · change 5 by a person at place 0 (answer none, pot funded)
+[22:14:29Z] reached · change 5: SUCCESS in block 686554 · fee 0.230 DUST · 9783 bytes
+[22:14:30Z] reached · change 6 by a person at place 6 (answer none, pot funded)
+[22:14:50Z] reached · change 6: SUCCESS in block 686558 · fee 0.230 DUST · 9808 bytes
+[22:14:52Z] reached · change 7 by a person at place 0 (answer none, pot funded)
+[22:15:16Z] reached · change 7: SUCCESS in block 686562 · fee 0.230 DUST · 9816 bytes
+[22:15:17Z] missed · deploy Meter at 6d048e438deff9685551bf2c15e108349888978af3b83a3e1ebc91ef54a5d456
+[22:15:40Z] missed · deploy Meter: SUCCESS in block 686566 · fee 5.639 DUST · 15662 bytes
+[22:15:42Z] missed · openRound, closes 23:30:24Z
+[22:16:03Z] missed · openRound: SUCCESS in block 686570 · fee 0.436 DUST · 10374 bytes
+[22:16:05Z] missed · deploy Payout at 55281d43269f07cfdeedf44992eae8ed543f0e650d856f562a816efbf36ccb2e
+[22:16:28Z] missed · deploy Payout: SUCCESS in block 686574 · fee 4.146 DUST · 12737 bytes
+[22:16:30Z] missed · checker: nothing wrong with this pair, and it notices a wrong amount
+[22:16:31Z] missed · fund (answer none, pot waiting)
+[22:16:50Z] missed · fund: SUCCESS in block 686578 · fee 0.438 DUST · 14913 bytes
+[22:16:52Z] missed · change 1 by a person at place 1 (answer none, pot funded)
+[22:17:16Z] missed · change 1: SUCCESS in block 686582 · fee 0.230 DUST · 9789 bytes
+[22:17:18Z] missed · change 2 by a person at place 6 (answer none, pot funded)
+[22:17:38Z] missed · change 2: SUCCESS in block 686586 · fee 0.230 DUST · 9808 bytes
+[22:17:40Z] missed · change 3 by a person at place 0 (answer none, pot funded)
+[22:18:04Z] missed · change 3: SUCCESS in block 686590 · fee 0.230 DUST · 9783 bytes
+[22:18:06Z] missed · change 4 by a person at place 7 (answer none, pot funded)
+[22:18:26Z] missed · change 4: SUCCESS in block 686594 · fee 0.230 DUST · 9807 bytes
+[22:18:28Z] missed · change 5 by a person at place 2 (answer none, pot funded)
+[22:18:52Z] missed · change 5: SUCCESS in block 686598 · fee 0.230 DUST · 9783 bytes
+[22:18:53Z] silent · deploy Meter at 743d11fef58f28faa8832fb737f22d5a4dfa1b82fdfa5b3fa551b58b8b79a095
+[22:19:16Z] silent · deploy Meter: SUCCESS in block 686602 · fee 5.639 DUST · 15660 bytes
+[22:19:18Z] silent · openRound, closes 23:34:00Z
+[22:19:40Z] silent · openRound: SUCCESS in block 686606 · fee 0.436 DUST · 10412 bytes
+[22:19:42Z] silent · deploy Payout at c88dbf6fce5b23ed3184b13b397956bb7c871979ca271f14d0a87232f6f7ca08
+[22:20:05Z] silent · deploy Payout: SUCCESS in block 686610 · fee 4.146 DUST · 12737 bytes
+[22:20:07Z] silent · checker: nothing wrong with this pair, and it notices a wrong amount
+[22:20:07Z] silent · fund (answer none, pot waiting)
+[22:20:27Z] silent · fund: SUCCESS in block 686614 · fee 0.438 DUST · 14961 bytes
+[22:20:29Z] silent · change 1 by a person at place 7 (answer none, pot funded)
+[22:20:53Z] silent · change 1: SUCCESS in block 686618 · fee 0.230 DUST · 9808 bytes
+[22:20:55Z] silent · change 2 by a person at place 0 (answer none, pot funded)
+[22:21:15Z] silent · change 2: SUCCESS in block 686622 · fee 0.230 DUST · 9783 bytes
+[22:21:17Z] nothing to do until 23:26:54Z (66 min)
+[22:31:27Z] still waiting, 56 min to go
+[22:41:37Z] still waiting, 46 min to go
+[22:51:47Z] still waiting, 36 min to go
+[23:01:57Z] still waiting, 26 min to go
+[23:12:07Z] still waiting, 16 min to go
+[23:22:17Z] still waiting, 5 min to go
+[23:27:16Z] reached: this machine is busy (load 74): waiting, the others go on
+Preview: node rpc.preview.midnight.network · indexer indexer.preview.midnight.network · proof server 127.0.0.1:6300
+wallet restored (2026-12-24T22:10:29.117Z), catching up…
+synced in 6s · tNIGHT 4970 · DUST 2696.497 · NIGHT coins 1 (registered for DUST 1) · state saved
+[23:28:34Z] reached · prove (answer none, pot funded)
+[23:29:03Z] reached · prove: SUCCESS in block 687295 · fee 0.232 DUST · 10222 bytes
+[23:29:06Z] reached · release (answer met, pot funded)
+[23:29:25Z] reached · release: SUCCESS in block 687299 · fee 0.431 DUST · 14710 bytes
+[23:29:27Z] nothing to do until 23:31:24Z (3 min)
+Preview: node rpc.preview.midnight.network · indexer indexer.preview.midnight.network · proof server 127.0.0.1:6300
+wallet restored (2026-12-24T23:28:33.733Z), catching up…
+synced in 5s · tNIGHT 4970 · DUST 2695.019 · NIGHT coins 1 (registered for DUST 1) · state saved
+[23:31:57Z] forged answer by a stranger: refused by the node, as it should be: 1010 Invalid Transaction | "Custom error: 115"
+[23:33:04Z] missed · prove (answer none, pot funded)
+[23:33:28Z] missed · prove: SUCCESS in block 687339 · fee 0.232 DUST · 10177 bytes
+[23:33:30Z] missed · refund (answer notMet, pot funded)
+[23:33:50Z] missed · refund: SUCCESS in block 687343 · fee 0.431 DUST · 14709 bytes
+[23:33:51Z] nothing to do until 00:36:00Z (63 min)
+[23:44:01Z] still waiting, 53 min to go
+[23:54:11Z] still waiting, 43 min to go
+[00:04:21Z] still waiting, 32 min to go
+[00:10:47Z] 1. trouble: The operation was aborted due to timeout
+[00:11:19Z] nothing to do until 00:36:00Z (25 min)
+[00:21:29Z] still waiting, 15 min to go
+[00:31:39Z] still waiting, 5 min to go
+Preview: node rpc.preview.midnight.network · indexer indexer.preview.midnight.network · proof server 127.0.0.1:6300
+wallet restored (2026-12-24T23:31:48.313Z), catching up…
+2026-12-24 16:36:16          API-WS: disconnected from wss://rpc.preview.midnight.network/: 1006:: Abnormal Closure
+synced in 9s · tNIGHT 4980 · DUST 2692.941 · NIGHT coins 2 (registered for DUST 2) · state saved
+[00:36:24Z] silent · refund (answer none, pot funded)
+[00:36:44Z] silent · refund: SUCCESS in block 687972 · fee 0.511 DUST · 17771 bytes
+[00:36:46Z] ALL THREE POTS ARE DONE
+[00:36:46Z] tNIGHT 4990 · DUST 2691.996 · NIGHT coins 3 (registered for DUST 3)
+RUN ENDED: 0

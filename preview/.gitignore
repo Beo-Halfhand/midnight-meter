@@ -1,0 +1,8 @@
+node_modules
+managed
+lib
+keys
+state
+logs
+sandbox
+sandbox-fresh

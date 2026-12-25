@@ -1,0 +1,85 @@
+{
+ "settings": "disclosure-kit/0",
+ "name": "Pantry, Meter 0.1",
+ "unit": "cans",
+ "holders": {
+  "max": 8
+ },
+ "rounds": {
+  "min_per_round": 5
+ },
+ "operations": [
+  "add",
+  "remove"
+ ],
+ "circuits": "one",
+ "remove_rule": {
+  "who": "holder_own",
+  "whole": true
+ },
+ "amounts": {
+  "max": 250,
+  "stored_as": "commitment"
+ },
+ "ids": "per_round",
+ "public": [
+  {
+   "fact": "at_least_goal",
+   "when": "round_end",
+   "goal_set": "before",
+   "asks": 1,
+   "value": 750
+  }
+ ],
+ "sees_amounts": "auditor",
+ "accept": [
+  {
+   "rule": "GF-L12",
+   "severity": "leak",
+   "why": "No answer unless at least 5 people end the round with something in, checked inside the auditor's proof, and nothing carries over to the next round."
+  },
+  {
+   "rule": "GF-L04",
+   "variant": "round",
+   "about": "at_least_goal",
+   "severity": "narrows",
+   "why": "Which round reached the goal is the one fact this meter is for."
+  },
+  {
+   "rule": "GF-S03",
+   "about": "meter.compact: param:who (2048-bit) in openRound",
+   "severity": "leak",
+   "why": "The 8 names of the round, made fresh from secrets. Everybody may see them."
+  },
+  {
+   "rule": "GF-S03",
+   "about": "meter.compact: param:closeAt (64-bit) in openRound",
+   "severity": "leak",
+   "why": "The date the round closes. Public on purpose."
+  },
+  {
+   "rule": "GF-S03",
+   "about": "meter.compact: param:proveBy (64-bit) in openRound",
+   "severity": "leak",
+   "why": "The last moment for an answer. Public on purpose."
+  },
+  {
+   "rule": "GF-S03",
+   "about": "meter.compact: param:place (8-bit) in change",
+   "severity": "leak",
+   "why": "Which name made a change. DESIGN.md says so."
+  },
+  {
+   "rule": "GF-S03",
+   "about": "meter.compact: witness:openings (yes/no) in prove",
+   "severity": "leak",
+   "why": "The one answer, goal reached or not. It is what the meter is for."
+  },
+  {
+   "rule": "GF-S03",
+   "about": "meter.compact: param:id (256-bit) in outcome",
+   "severity": "leak",
+   "why": "Which round is asked about."
+  }
+ ]
+}

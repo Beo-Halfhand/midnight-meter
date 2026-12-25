@@ -1,0 +1,82 @@
+Preview · node 2.1.300-7de85eaf · block 687992, 12/24/26, 4:38 PM PT · last line in the journal: DONE, 12/24/26, 4:36 PM
+reached: 7 of 7 changes, answer met, final, pot paid with 0 tNIGHT
+ok   reached: the pot ended "paid" 
+ok   reached: Meter itself answers "met", final 
+ok   reached: the pot is empty 
+ok   reached: 10 tNIGHT went to the winner, in one piece block 687299
+ok   reached: still the published code, nobody can change it, and the round is the one agreed on 
+ok   reached: the pot asks this Meter about this round, for this amount and these two addresses 
+ok   reached: not paid before its time 198 s after
+ok   reached: every planned change landed 7
+missed: 5 of 5 changes, answer notMet, final, pot refunded with 0 tNIGHT
+ok   missed: the pot ended "refunded" 
+ok   missed: Meter itself answers "notMet", final 
+ok   missed: the pot is empty 
+ok   missed: 10 tNIGHT went to the sponsor, in one piece block 687343
+ok   missed: still the published code, nobody can change it, and the round is the one agreed on 
+ok   missed: the pot asks this Meter about this round, for this amount and these two addresses 
+ok   missed: not paid before its time 192 s after
+ok   missed: every planned change landed 5
+silent: 2 of 2 changes, answer unproven, final, pot refunded with 0 tNIGHT
+ok   silent: the pot ended "refunded" 
+ok   silent: Meter itself answers "unproven", final 
+ok   silent: the pot is empty 
+ok   silent: 10 tNIGHT went to the sponsor, in one piece block 687972
+ok   silent: still the published code, nobody can change it, and the round is the one agreed on 
+ok   silent: the pot asks this Meter about this round, for this amount and these two addresses 
+ok   silent: not paid before its time 90 s after
+ok   silent: every planned change landed 2
+ok   two forged proofs refused by the node, before any money went in 
+ok   a forged "reached" refused by the node, before the honest answer 
+ok   forged change by a stranger: not on the chain 1010 Invalid Transaction | "Custom error: 115"
+ok   forged by wiping a proof: not on the chain 1010 Invalid Transaction | "Custom error: 115"
+ok   forged answer by a stranger: not on the chain 1010 Invalid Transaction | "Custom error: 115"
+ok   reached · forged change by a stranger, refused: not on the chain 
+ok   reached · forged by wiping a proof, refused: not on the chain 
+ok   missed · forged answer by a stranger, refused: not on the chain 
+ok   nothing landed twice 
+ok   nothing is still open 
+ok   the run says it is done 
+
+step | status | block | PT | fee DUST | bytes | biggest share of a block | proofs s
+wallet · register for DUST | SUCCESS | 686518 | 12/24/26, 2:10 PM | 0.289 | 715 | 1.1% bytesWritten | 0.0
+reached · deploy Meter | SUCCESS | 686521 | 12/24/26, 2:10 PM | 5.561 | 12657 | 24.0% bytesWritten | 0.0
+reached · openRound | SUCCESS | 686525 | 12/24/26, 2:11 PM | 0.437 | 10374 | 1.6% bytesWritten | 3.9
+reached · deploy Payout | SUCCESS | 686530 | 12/24/26, 2:11 PM | 4.067 | 9728 | 17.5% bytesWritten | 0.0
+reached · fund | SUCCESS | 686534 | 12/24/26, 2:12 PM | 0.438 | 14913 | 1.5% blockUsage | 1.1
+reached · change 1 | SUCCESS | 686538 | 12/24/26, 2:12 PM | 0.309 | 12796 | 1.3% blockUsage | 1.6
+reached · change 2 | SUCCESS | 686542 | 12/24/26, 2:13 PM | 0.230 | 9783 | 1.0% blockUsage | 1.6
+reached · change 3 | SUCCESS | 686546 | 12/24/26, 2:13 PM | 0.230 | 9783 | 1.0% blockUsage | 1.7
+reached · change 4 | SUCCESS | 686550 | 12/24/26, 2:13 PM | 0.230 | 9783 | 1.0% blockUsage | 1.9
+reached · change 5 | SUCCESS | 686554 | 12/24/26, 2:14 PM | 0.230 | 9783 | 1.0% blockUsage | 1.8
+reached · change 6 | SUCCESS | 686558 | 12/24/26, 2:14 PM | 0.230 | 9808 | 1.0% blockUsage | 1.8
+reached · change 7 | SUCCESS | 686562 | 12/24/26, 2:15 PM | 0.230 | 9816 | 1.0% blockUsage | 1.8
+missed · deploy Meter | SUCCESS | 686566 | 12/24/26, 2:15 PM | 5.640 | 15662 | 24.2% bytesWritten | 0.0
+missed · openRound | SUCCESS | 686570 | 12/24/26, 2:15 PM | 0.437 | 10374 | 1.6% bytesWritten | 3.3
+missed · deploy Payout | SUCCESS | 686574 | 12/24/26, 2:16 PM | 4.146 | 12737 | 17.8% bytesWritten | 0.0
+missed · fund | SUCCESS | 686578 | 12/24/26, 2:16 PM | 0.438 | 14913 | 1.5% blockUsage | 1.2
+missed · change 1 | SUCCESS | 686582 | 12/24/26, 2:17 PM | 0.230 | 9789 | 1.0% blockUsage | 1.7
+missed · change 2 | SUCCESS | 686586 | 12/24/26, 2:17 PM | 0.230 | 9808 | 1.0% blockUsage | 1.6
+missed · change 3 | SUCCESS | 686590 | 12/24/26, 2:17 PM | 0.230 | 9783 | 1.0% blockUsage | 1.6
+missed · change 4 | SUCCESS | 686594 | 12/24/26, 2:18 PM | 0.230 | 9807 | 1.0% blockUsage | 1.5
+missed · change 5 | SUCCESS | 686598 | 12/24/26, 2:18 PM | 0.230 | 9783 | 1.0% blockUsage | 1.5
+silent · deploy Meter | SUCCESS | 686602 | 12/24/26, 2:19 PM | 5.640 | 15660 | 24.2% bytesWritten | 0.0
+silent · openRound | SUCCESS | 686606 | 12/24/26, 2:19 PM | 0.437 | 10412 | 1.6% bytesWritten | 3.5
+silent · deploy Payout | SUCCESS | 686610 | 12/24/26, 2:19 PM | 4.146 | 12737 | 17.8% bytesWritten | 0.0
+silent · fund | SUCCESS | 686614 | 12/24/26, 2:20 PM | 0.439 | 14961 | 1.5% blockUsage | 0.9
+silent · change 1 | SUCCESS | 686618 | 12/24/26, 2:20 PM | 0.230 | 9808 | 1.0% blockUsage | 1.5
+silent · change 2 | SUCCESS | 686622 | 12/24/26, 2:21 PM | 0.230 | 9783 | 1.0% blockUsage | 1.5
+reached · prove | SUCCESS | 687295 | 12/24/26, 3:28 PM | 0.233 | 10222 | 1.0% blockUsage | 6.3
+reached · release | SUCCESS | 687299 | 12/24/26, 3:29 PM | 0.432 | 14710 | 1.5% blockUsage | 0.8
+missed · prove | SUCCESS | 687339 | 12/24/26, 3:33 PM | 0.232 | 10177 | 1.0% blockUsage | 5.2
+missed · refund | SUCCESS | 687343 | 12/24/26, 3:33 PM | 0.432 | 14709 | 1.5% blockUsage | 0.8
+silent · refund | SUCCESS | 687972 | 12/24/26, 4:36 PM | 0.511 | 17771 | 1.8% blockUsage | 0.9
+all fees: 37.255 DUST over 32 transactions
+contracts:
+  reached Meter 834c53ef08cde31f65be2aeec362b79c207fa62fe568217ac91401e85013184e
+  reached Payout 70ee900fb49985f2f5cea0d2653c4df50ac99f84bf376f91aa2a7ee5c911a75d
+  missed Meter 6d048e438deff9685551bf2c15e108349888978af3b83a3e1ebc91ef54a5d456
+  missed Payout 55281d43269f07cfdeedf44992eae8ed543f0e650d856f562a816efbf36ccb2e
+  silent Meter 743d11fef58f28faa8832fb737f22d5a4dfa1b82fdfa5b3fa551b58b8b79a095
+  silent Payout c88dbf6fce5b23ed3184b13b397956bb7c871979ca271f14d0a87232f6f7ca08
+EVERYTHING READ BACK AS DESIGNED

@@ -1,0 +1,7 @@
+// Which goals are safe for a given limit per person? Runs Ground Fault on the pantry design with other numbers. Prints one line each.
+import { spawnSync } from 'node:child_process'; import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import path from 'node:path';
+const GF = process.env.GF ?? (() => { console.log('set GF to ground-fault.mjs, from the ground-fault skill in github.com/Beo-Halfhand/halfhand-skills'); process.exit(2); })(), d = JSON.parse(readFileSync(new URL('./pantry.json', import.meta.url), 'utf8')), T = mkdtempSync(path.join(tmpdir(), 'gf-'));
+delete d.accept;
+for (const max of (process.argv[2] ?? '250').split(',').map(Number)) for (const x of (process.argv[3] ?? '1,2,3,4,5,6,7,8').split(',').map(Number)) { const goal = Math.round(x * max); d.amounts.max = max; d.public[0].value = goal; const f = path.join(T, 'd.json'); writeFileSync(f, JSON.stringify(d)); const t = Date.now();
+  const r = spawnSync('node', [GF, f, '--format', 'json'], { encoding: 'utf8', timeout: 600000 }); let o; try { o = JSON.parse(r.stdout); } catch { console.log(max, goal, 'no answer', r.stderr.slice(0, 200)); continue; }
+  const fs_ = (o.findings ?? o.open ?? []).map((q) => `${q.rule ?? q.code}${q.variant ? '/' + q.variant : ''}:${q.severity}`); console.log(`max ${max} goal ${goal} (${x}x) exit ${r.status} not_counted=${o.not_counted} ${Date.now() - t}ms  ${fs_.join(' ')}`); }

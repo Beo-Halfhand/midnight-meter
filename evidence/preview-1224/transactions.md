@@ -1,0 +1,36 @@
+# The 32 transactions on Preview, 2026-12-24
+
+| Round | Step | Block | Transaction |
+|---|---|---|---|
+| wallet | register for DUST | 686518 | `028f0695d94493f8efb0cfd2776d4f72bbea1e42edb225728c587ef5c149df68` |
+| reached | deploy Meter | 686521 | `8001964df1f868a868e6f1ba860294825c985c00dc217c341d53990f21b99649` |
+| reached | openRound | 686525 | `0589ff823b66280f0081d452468c683201288bacb908973b6aaf928c95594527` |
+| reached | deploy the pot | 686530 | `0bc3eff02fd3df63ac6ea9d3e785af07fa5bb2c59ae9bb460ed4ec9761701384` |
+| reached | fund | 686534 | `0441ea9490cd1f50150c65c371965c3c7d8416a28646a0c43d0da392d33bfa6f` |
+| reached | change 1 | 686538 | `a298cf91654fb22ad46820ffe3f82da7a4f4f4eeddb4ebbe9cea48a3708fb70d` |
+| reached | change 2 | 686542 | `711a8f77f859766f2cdeb0f7c7ee80acb4df49177d4f34e0c995cddfb005ee1a` |
+| reached | change 3 | 686546 | `f78b79653d4d17d366e7fc28723c1f87810337579d3ecbe40670e0eb4c9655ac` |
+| reached | change 4 | 686550 | `7c5ff843c527bde5f80433ea83c7f143e64026dadf3670da153bb1e7e7b9ea6d` |
+| reached | change 5 | 686554 | `798a0f82c4a127249eb571059f38d33e50265359e8373672c9f4689a4c5c3816` |
+| reached | change 6 | 686558 | `094d488d4d036454db6f0eed34c6d78b8208aed6ca70eafc9331c75a992880cf` |
+| reached | change 7 | 686562 | `9c3508f94d9c9ca310d40573cf7dab8334c4be1e71106401ee2082aa85f1349e` |
+| missed | deploy Meter | 686566 | `6d77a79b17f5335ff682b84c1fcf591589c109b64d7169fc47409fb3d1226618` |
+| missed | openRound | 686570 | `a5aa0e765cb66394adb9d8e27c3d4d9189d48dbf059d6a824d5d58c08f16943f` |
+| missed | deploy the pot | 686574 | `b98661c79350ecb2bef371d9e2b7e593b6552c7aa8bf14f1d78773fc6cf2d529` |
+| missed | fund | 686578 | `74031c2e92fa5c3c6872889a60680d0d3588ff7ba6b9a9ae1164ef85a851cacd` |
+| missed | change 1 | 686582 | `feee61e3e144c4694487e09252d318c2754917a0b5386d7530bb4115b41ba217` |
+| missed | change 2 | 686586 | `eb7f1a14b125430c0dc4a599aef4410504b812424b326c07bfc0634e02083d57` |
+| missed | change 3 | 686590 | `13c5ac1c65176070e2d5e4cc50ccc48b35224440b17d90f74d9a1e5970450383` |
+| missed | change 4 | 686594 | `2c1b2f7b5eb404075fda9264775613b0b273e831441c7f26390ccd124bdf20f2` |
+| missed | change 5 | 686598 | `e18f512baa430011b8f1113ed208443de17cb8d0dcc373bcdd45bdd4ddcddcae` |
+| silent | deploy Meter | 686602 | `c00475696725370c18bb46a9686d7e0326b23f4a0bc9dad42e3a94c2eaaee9e4` |
+| silent | openRound | 686606 | `38da256244dadd0e7c9857b54218bd3fccc348acb7d5e8799399f0f1d9e7ed24` |
+| silent | deploy the pot | 686610 | `79075444fb873dfac6c9934ccac4e2018238d408f9e65bed4ecb8bee72aa2b40` |
+| silent | fund | 686614 | `667cf0f5f565f11c0e31984bb89be470475c8c3423f3e38b30f47c39c5eeb358` |
+| silent | change 1 | 686618 | `b8d6596d412a18b4ae199206fcbd7cc2aaa0af7e53e8c34cee3cbbd3dd308e67` |
+| silent | change 2 | 686622 | `7b4f31cae36ecced8256be410460240737a4523cc66666656ad1f316bdb671ba` |
+| reached | prove | 687295 | `36023270271fe336c7b5d98968bf561b1982eeddd4b985a22430cbd657921761` |
+| reached | release | 687299 | `76b20690157daa66e6923d96815490edf6a879b7ffcfbaf470c394cee9b41c95` |
+| missed | prove | 687339 | `cd40f224d4630a75cd97638c10bde14e24aef68b7f736adbbc43448bcd36d560` |
+| missed | refund | 687343 | `270fc32249e01d84126c03d64b5104d90a0f540652ad1afcf6c4853bcdd7c215` |
+| silent | refund | 687972 | `4efe0fb551e226fdd434e8513715da2cd2529feb49dc43e793e2482ea72b69d9` |

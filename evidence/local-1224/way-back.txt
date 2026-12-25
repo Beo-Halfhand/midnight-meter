@@ -1,0 +1,124 @@
+The way back after a week, on a local chain, 2026-12-24, after a goal that was reached. Its clock was moved with ./round.sh skip.
+
+$ ./round.sh new 'Nobody presses pay'
+starting a chain on this computer
+round 13: "Nobody presses pay"
+  the Meter is on the chain     0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+  the round is open             8 people, amounts until Thu 24 Dec, 23:03
+  the pot is on the chain       1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  checked: both are the published code, nobody can change them, and the round, the amount and the addresses are yours
+  10 tNIGHT went into the pot, block 14
+
+round 13: "Nobody presses pay"   (on this chain it is Thu 24 Dec, 21:59)
+  the goal    750 in all, and at most 250 per person
+  the round   open until Thu 24 Dec, 23:03
+  who moved   0 of 8 places. Everybody can see that, and when and how often, but not how much
+  the answer  none yet
+  the pot     holds 10 tNIGHT
+  next        ./round.sh fill 250 200 …   or put, or take. At least 5 people need something in, now it is 0
+  at worst    if the money is still there on Fri 1 Jan, 00:04, ./round.sh back sends it back to the sponsor from then on, whatever the answer was
+  contracts   the Meter 0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+              the pot   1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  the code    both contracts are the published code, and nobody can change them
+  Not on the chain: the words at the top, and these amounts. You see them because you play everybody. Don't show them to others in a real round:
+  person 1: 0 · person 2: 0 · person 3: 0 · person 4: 0 · person 5: 0 · person 6: 0 · person 7: 0 · person 8: 0
+  0 people have something in, 0 in all
+
+$ ./round.sh fill 250 250 200 50 1
+person 1 put in 250, and has 250 in now. In block 18 everybody sees that place 2 changed, and nothing else
+person 2 put in 250, and has 250 in now. In block 22 everybody sees that place 1 changed, and nothing else
+person 3 put in 200, and has 200 in now. In block 25 everybody sees that place 6 changed, and nothing else
+person 4 put in 50, and has 50 in now. In block 28 everybody sees that place 5 changed, and nothing else
+person 5 put in 1, and has 1 in now. In block 31 everybody sees that place 8 changed, and nothing else
+
+round 13: "Nobody presses pay"   (on this chain it is Thu 24 Dec, 22:01)
+  the goal    750 in all, and at most 250 per person
+  the round   open until Thu 24 Dec, 23:03
+  who moved   5 of 8 places: 1, 2, 5, 6, 8. Everybody can see that, and when and how often, but not how much
+  the answer  none yet
+  the pot     holds 10 tNIGHT
+  next        ./round.sh skip   moves this chain's clock to the closing. Or change more: put, take, fill
+  at worst    if the money is still there on Fri 1 Jan, 00:04, ./round.sh back sends it back to the sponsor from then on, whatever the answer was
+  contracts   the Meter 0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+              the pot   1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  the code    both contracts are the published code, and nobody can change them
+  Not on the chain: the words at the top, and these amounts. You see them because you play everybody. Don't show them to others in a real round:
+  person 1: 250 · person 2: 250 · person 3: 200 · person 4: 50 · person 5: 1 · person 6: 0 · person 7: 0 · person 8: 0
+  5 people have something in, 751 in all
+
+$ ./round.sh skip
+the clock of this chain jumps 62 minutes. Every round on it moves along. Waiting until the chain has caught up
+
+round 13: "Nobody presses pay"   (on this chain it is Thu 24 Dec, 23:03)
+  the goal    750 in all, and at most 250 per person
+  the round   closed. The auditor has until Fri 25 Dec, 00:03
+  who moved   5 of 8 places: 1, 2, 5, 6, 8. Everybody can see that, and when and how often, but not how much
+  the answer  none yet
+  the pot     holds 10 tNIGHT
+  next        ./round.sh prove   the auditor. Or ./round.sh skip to see what happens when the auditor stays silent
+  at worst    if the money is still there on Fri 1 Jan, 00:04, ./round.sh back sends it back to the sponsor from then on, whatever the answer was
+  contracts   the Meter 0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+              the pot   1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  the code    both contracts are the published code, and nobody can change them
+  Not on the chain: the words at the top, and these amounts. You see them because you play everybody. Don't show them to others in a real round:
+  person 1: 250 · person 2: 250 · person 3: 200 · person 4: 50 · person 5: 1 · person 6: 0 · person 7: 0 · person 8: 0
+  5 people have something in, 751 in all
+
+$ ./round.sh prove
+sending it, and waiting until the chain shows it
+done, in block 42
+
+round 13: "Nobody presses pay"   (on this chain it is Thu 24 Dec, 23:03)
+  the goal    750 in all, and at most 250 per person
+  the round   over
+  who moved   5 of 8 places: 1, 2, 5, 6, 8. Everybody can see that, and when and how often, but not how much
+  the answer  the goal was REACHED. Final
+  the pot     holds 10 tNIGHT
+  next        ./round.sh pay   sends it to the winner
+  at worst    if the money is still there on Fri 1 Jan, 00:04, ./round.sh back sends it back to the sponsor from then on, whatever the answer was
+  contracts   the Meter 0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+              the pot   1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  the code    both contracts are the published code, and nobody can change them
+  Not on the chain: the words at the top, and these amounts. You see them because you play everybody. Don't show them to others in a real round:
+  person 1: 250 · person 2: 250 · person 3: 200 · person 4: 50 · person 5: 1 · person 6: 0 · person 7: 0 · person 8: 0
+  5 people have something in, 751 in all
+
+$ ./round.sh back
+too early: that is possible from Fri 1 Jan, 00:04 on
+
+$ ./round.sh skip --week
+the clock of this chain jumps 7 days. Every round on it moves along. Waiting until the chain has caught up
+
+round 13: "Nobody presses pay"   (on this chain it is Fri 1 Jan, 00:05)
+  the goal    750 in all, and at most 250 per person
+  the round   over
+  who moved   5 of 8 places: 1, 2, 5, 6, 8. Everybody can see that, and when and how often, but not how much
+  the answer  the goal was REACHED. Final
+  the pot     holds 10 tNIGHT
+  next        ./round.sh pay   sends it to the winner
+  or          ./round.sh back   sends it back to the sponsor: a week has passed and nobody pressed pay
+  contracts   the Meter 0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+              the pot   1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  the code    both contracts are the published code, and nobody can change them
+  Not on the chain: the words at the top, and these amounts. You see them because you play everybody. Don't show them to others in a real round:
+  person 1: 250 · person 2: 250 · person 3: 200 · person 4: 50 · person 5: 1 · person 6: 0 · person 7: 0 · person 8: 0
+  5 people have something in, 751 in all
+
+$ ./round.sh back
+sending it, and waiting until the chain shows it
+done, in block 396
+the chain shows 10 tNIGHT going to mn_addr_undeployed1h3ssm5ru2t6eqy4g3she78zlxn96e36ms6pq996aduvmateh9p9sk96u7s, in transaction 9d2e23f00ff9dcba29e75c2ea9590456bbfc41d7d74a817297cf329de6875691
+
+round 13: "Nobody presses pay"   (on this chain it is Fri 1 Jan, 00:05)
+  the goal    750 in all, and at most 250 per person
+  the round   over
+  who moved   5 of 8 places: 1, 2, 5, 6, 8. Everybody can see that, and when and how often, but not how much
+  the answer  the goal was REACHED. Final
+  the pot     empty: 10 tNIGHT went to the sponsor, mn_addr_undeployed1h3ssm5ru2t6eqy4g3she78zlxn96e36ms6pq996aduvmateh9p9sk96u7s
+  contracts   the Meter 0994ec97a85da810270b788eb6cd10c56ee8fc12a2c056dec64f3c7c01e61b9a
+              the pot   1f8350d5a470aba82bb8e298a53d6e8faa1c93465d9d36993674f5b0b61f4f57
+  the code    both contracts are the published code, and nobody can change them
+  Not on the chain: the words at the top, and these amounts. You see them because you play everybody. Don't show them to others in a real round:
+  person 1: 250 · person 2: 250 · person 3: 200 · person 4: 50 · person 5: 1 · person 6: 0 · person 7: 0 · person 8: 0
+  5 people have something in, 751 in all
+

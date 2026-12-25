@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: Apache-2.0
+// Meter 0.1: 8 people, amounts in and out, one public yes or no per round. The design is DESIGN.md.
+//
+//   openRound  the organiser, when no round is running: names 8 people, sets both dates, fills all 8 places
+//   change     one of the 8, before closeAt: more in or some out. One circuit, so the direction stays inside the proof
+//   prove      the auditor, once, from closeAt and before proveBy: did the sum reach the goal? The proof works it out
+//   outcome    anybody, and other contracts: a round's answer (verdict@1). Silence needs no call: from proveBy it says unproven
+//
+// The chain does not run the constructor, so a deployer can write any first state. A made-up answer doesn't get through: outcome works
+// out `about` again, the contract's address is in it, and the address is a hash of the first state, so nobody can write a fitting
+// record beforehand. Other things do, a round that never ends for instance. So before anybody uses a Meter they check its code, its
+// control and its FIRST state from outside (lib/check.mjs).
+pragma language_version >= 0.29;
+import CompactStandardLibrary;
+import "./Verdict1";
+export { Answer, Verdict };
+
+export struct Terms {
+  rules: Bytes<32>;       // a hash of the rules text (with a random part, if it is short)
+  organiser: Bytes<32>;   // roleId of each secret
+  auditor: Bytes<32>;
+  goal: Uint<64>;
+  maxEach: Uint<64>;      // the most one person can have in, in one round
+}
+export struct Round {
+  number: Uint<64>;
+  people: Bytes<32>;      // peopleOf the 8 names
+  closeAt: Uint<64>;      // seconds since 1970
+  proveBy: Uint<64>;
+  answer: Answer;         // none, met or notMet. Never unproven: outcome says that by the clock
+}
+export struct Opening { nonce: Bytes<32>; amount: Uint<64>; }
+
+export sealed ledger terms: Terms;
+export ledger number: Uint<64>;                      // the latest round. 0: none yet
+export ledger live: Bytes<32>;                       // about of the latest round
+export ledger rounds: Map<Bytes<32>, Round>;         // about -> round
+export ledger people: Map<Uint<8>, Bytes<32>>;       // place 0 to 7 -> a name for this round
+export ledger seals: Map<Uint<8>, Bytes<32>>;        // place -> the sealed amount. Zero: no change yet
+
+witness secret(): Bytes<32>;
+witness mine(): Opening;                 // what is sealed at my place now. Before the first change: amount 0
+witness step(): [Boolean, Uint<64>];     // take out?, how much
+witness fresh(): Bytes<32>;              // new random bytes for every change
+witness openings(): Vector<8, Opening>;  // the auditor: what each person handed over, by place
+
+export pure circuit roleId(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "meter:role:v1"), sk]);
+}
+// A person's name in one round of one contract. The names alone can't be tied together; the place can, so openRound should get them sorted.
+export pure circuit nameOf(sk: Bytes<32>, n: Uint<64>, self: Bytes<32>): Bytes<32> {
+  return persistentHash<[Bytes<32>, Bytes<32>, Uint<64>, Bytes<32>]>([pad(32, "meter:name:v1"), sk, n, self]);
+}
+export pure circuit sealOf(o: Opening, place: Uint<8>, n: Uint<64>, self: Bytes<32>): Bytes<32> {
+  return persistentCommit<[Bytes<32>, Uint<64>, Uint<8>, Uint<64>, Bytes<32>]>([pad(32, "meter:seal:v1"), o.amount, place, n, self], o.nonce);
+}
+export pure circuit peopleOf(who: Vector<8, Bytes<32>>): Bytes<32> {
+  return persistentHash<[Bytes<32>, Vector<8, Bytes<32>>]>([pad(32, "meter:people:v1"), who]);
+}
+// What `about` is, and the id to ask for. Anybody can work it out. The contract's address is in it: two Meters never share a question.
+export pure circuit aboutOf(t: Terms, n: Uint<64>, who: Bytes<32>, closeAt: Uint<64>, proveBy: Uint<64>, self: Bytes<32>): Bytes<32> {
+  return persistentHash<[Bytes<32>, Terms, Uint<64>, Bytes<32>, Uint<64>, Uint<64>, Bytes<32>]>([pad(32, "meter:about:v1"), t, n, who, closeAt, proveBy, self]);
+}
+// In this band an answer never rules out an amount above 0 of somebody else, for an outsider or for one of the 8 who keeps to themselves:
+// Ground Fault 0.2.0 (designs/edges.mjs), and a full count that also uses "5 people have something in" (designs/band.py): hence + 4.
+export pure circuit checkTerms(t: Terms): [] {
+  assert(t.organiser != t.auditor, "organiser and auditor must be two keys");
+  assert(t.maxEach >= 10, "the limit per person must be at least 10");
+  assert(t.goal >= t.maxEach * 2 + 4, "the goal must be at least 2 times the limit per person, plus 4");
+  assert(t.goal <= t.maxEach * 3, "the goal must be at most 3 times the limit per person");
+}
+
+constructor(t: Terms) {
+  checkTerms(disclose(t));
+  terms = disclose(t);
+}
+
+export circuit openRound(who: Vector<8, Bytes<32>>, closeAt: Uint<64>, proveBy: Uint<64>): [] {
+  const t = terms;
+  checkTerms(t);
+  assert(roleId(secret()) == t.organiser, "only the organiser");
+  if (number > 0) {
+    const last = rounds.lookup(live);
+    assert(last.answer != Answer.none || blockTimeGte(last.proveBy), "a round is running");
+  }
+  const names = disclose(who);
+  const c = disclose(closeAt);
+  const p = disclose(proveBy);
+  assert(blockTimeLte((c >= 3600 ? c - 3600 : 0) as Uint<64>), "closeAt must be at least an hour away");
+  assert(p >= c + 3600, "proveBy must be at least an hour after closeAt");
+  assert(blockTimeGte((p >= 5184000 ? p - 5184000 : 0) as Uint<64>), "a round can last 60 days at most");
+  for (const i of 0..8) {
+    assert(names[i] != default<Bytes<32>>, "a name is empty");
+    for (const j of 0..8) { assert(i >= j || names[i] != names[j], "a name is there twice"); }
+    people.insert(i, names[i]);
+    seals.insert(i, default<Bytes<32>>);
+  }
+  const n = (number + 1) as Uint<64>;
+  const ppl = peopleOf(names);
+  const about = aboutOf(t, n, ppl, c, p, kernel.self().bytes);
+  rounds.insert(about, Round { number: n, people: ppl, closeAt: c, proveBy: p, answer: Answer.none });
+  number = n;
+  live = about;
+}
+
+export circuit change(place: Uint<8>): [] {
+  const p = disclose(place);
+  assert(number > 0, "no round has been opened");
+  assert(p < 8, "there are 8 places, 0 to 7");
+  const r = rounds.lookup(live);
+  assert(blockTimeLt(r.closeAt), "the round has closed");
+  const self = kernel.self().bytes;
+  assert(nameOf(secret(), r.number, self) == people.lookup(p), "not your place in this round");
+  const top = terms.maxEach;   // read before anything private is compared: the compiler refuses a ledger read behind a private &&
+  const was = seals.lookup(p);
+  const old = mine();
+  if (was == default<Bytes<32>>) { assert(old.amount == 0, "nothing is sealed here yet"); }
+  else { assert(sealOf(old, p, r.number, self) == was, "that is not what is sealed here"); }
+  const s = step();
+  const out = s[0];
+  const by = s[1];
+  assert(!out || by <= old.amount, "you can't take out more than you have in");
+  const after = out ? (old.amount - (by <= old.amount ? by : 0)) : old.amount + by;
+  assert(after <= top, "that is over the limit per person");
+  const seal = sealOf(Opening { nonce: fresh(), amount: after as Uint<64> }, p, r.number, self);
+  assert(seal != was, "take new random bytes for every change");   // the same seal again would show everybody a change of 0
+  seals.insert(p, seal);
+}
+
+export circuit prove(): [] {
+  assert(roleId(secret()) == terms.auditor, "only the auditor");
+  assert(number > 0, "no round has been opened");
+  const about = live;
+  const r = rounds.lookup(about);
+  assert(r.answer == Answer.none, "this round has its answer");
+  assert(blockTimeGte(r.closeAt), "the round is still open");
+  assert(blockTimeLt(r.proveBy), "too late to prove");
+  const goal = terms.goal;
+  const self = kernel.self().bytes;
+  const all = openings();
+  const a0 = amountAt(0, all[0], r.number, self);
+  const a1 = amountAt(1, all[1], r.number, self);
+  const a2 = amountAt(2, all[2], r.number, self);
+  const a3 = amountAt(3, all[3], r.number, self);
+  const a4 = amountAt(4, all[4], r.number, self);
+  const a5 = amountAt(5, all[5], r.number, self);
+  const a6 = amountAt(6, all[6], r.number, self);
+  const a7 = amountAt(7, all[7], r.number, self);
+  const with_ = hasAny(a0) + hasAny(a1) + hasAny(a2) + hasAny(a3) + hasAny(a4) + hasAny(a5) + hasAny(a6) + hasAny(a7);
+  assert(with_ >= 5, "fewer than 5 people have something in: no answer");
+  const reached = disclose(a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 >= goal);
+  rounds.insert(about, Round { number: r.number, people: r.people, closeAt: r.closeAt, proveBy: r.proveBy, answer: reached ? Answer.met : Answer.notMet });
+}
+
+circuit hasAny(a: Uint<64>): Uint<1> { return a > 0 ? 1 : 0; }
+
+circuit amountAt(place: Uint<8>, o: Opening, n: Uint<64>, self: Bytes<32>): Uint<64> {
+  const was = seals.lookup(place);
+  if (was == default<Bytes<32>>) { return 0; }
+  assert(sealOf(o, place, n, self) == was, "an opening is not what is sealed at its place");
+  return o.amount;
+}
+
+export circuit outcome(id: Bytes<32>): Verdict {
+  const t = terms;
+  checkTerms(t);
+  const about = disclose(id);
+  if (!rounds.member(about)) { return default<Verdict>; }
+  const r = rounds.lookup(about);
+  assert(aboutOf(t, r.number, r.people, r.closeAt, r.proveBy, kernel.self().bytes) == about && r.answer != Answer.unproven, "this round's record is not right");
+  const silent = r.answer == Answer.none && blockTimeGte(r.proveBy);
+  return Verdict { about: about, answer: silent ? Answer.unproven : r.answer, who: default<Bytes<32>>, final: silent || r.answer != Answer.none, endsBy: r.proveBy };
+}

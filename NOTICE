@@ -1,0 +1,8 @@
+Meter
+Copyright 2026 Beo Halfhand
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The packages this needs are downloaded by npm and the Compact tool under their
+own licences. None of them is copied here. The settings for the local chain in
+preview/sandbox.sh follow Midnight's published setup for a local network.
