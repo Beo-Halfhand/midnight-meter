@@ -1,8 +1,10 @@
 # Meter 0.1
 
+This project is built on the Midnight Network.
+
 Eight people put amounts in and take them out during a round. At the end the public learns one thing: did they reach the goal together, yes or no. Not who gave what, and not the total.
 
-**It ran on Preview, a Midnight test network, on 2026-12-24. It isn't ready for real money.** It has not run on Preprod or mainnet.
+**It ran on two Midnight test networks: on Preview on 2026-12-24, and on Preprod on 2026-12-27. It isn't ready for mainnet, and it has not run there.** On Preprod three of four rounds are over. The fourth waits until 2027-01-03 for [the way back after a week](#what-ran-on-preprod).
 
 An organiser names the eight people and sets the goal and the dates. When the round has closed, each person gives their amount to one named auditor, who has the answer proven. The auditor can't choose the answer: the proof does the sum. A pot of money can wait for that answer and pay on it.
 
@@ -17,10 +19,10 @@ An organiser names the eight people and sets the goal and the dates. When the ro
 - **Fewer than 5 people with something in: no answer.** A yes or no from so few would say too much about each of them.
 - **Whoever runs your proof server sees your key and your amount.** Run your own, as the command below does. The node and the indexer you use can see your internet address.
 - **Paying the fee can give you away.** If one wallet pays for several people's changes, everybody can see they belong together.
-- **Our Preview run doesn't prove the secrecy.** That rests on the design, the tests and the limits in [DESIGN.md](DESIGN.md). Nobody independent has audited it.
+- **Our runs don't prove the secrecy.** That rests on the design, the tests and the limits in [DESIGN.md](DESIGN.md). Nobody independent has audited it.
 - **Dates, names and keys can't be changed** once a round is open. A lost key can't be replaced.
 - **A network upgrade could shut every way out of a pot,** if Midnight stops accepting old contracts. So don't leave money in for long.
-- **The command below works on a chain on your own computer only.** There is no command yet for a round on Preview, or for ten people on ten computers.
+- **The command below works on a chain on your own computer only.** There is no command yet for a round on a public network, or for ten people on ten computers.
 
 The rest of what it can't stop, and what people can find out, is in [DESIGN.md](DESIGN.md).
 
@@ -31,6 +33,8 @@ You need [Docker](https://www.docker.com) (running, with 4 GB of memory), Node 2
 ```sh
 compact update 0.37.0 --no-set-default
 ```
+
+Compact 0.38.0 builds the same keys, but the command here asks for 0.37.0. Compact 0.31.1 is too old for these contracts.
 
 Then, in this folder:
 
@@ -109,6 +113,23 @@ To practise, set up a round and leave the pot empty: `./round.sh new "Hours for 
 
 The words themselves aren't on the chain. What is there is the SHA-256 of the words followed by 32 random bytes, `salt` in the file.
 
+## What ran on Preprod
+
+Four rounds, each with a pot of 10 tNIGHT. Three ended as designed, and their pots are empty now. **The fourth is not over.**
+
+| Round | What the people did | The answer | Who got the tNIGHT | Payment | Block |
+|---|---|---|---|---|---|
+| reached | 7 changes by 6 people, one of whom took it all out again. 751 in, from 5 | reached | the winner | `59b3441c5dd619cdbe3bd7e5b320922b83cd5359e70fa6de1b9611dd3f8396b7` | 4019339 |
+| missed | 5 changes, 749 in | not reached | the sponsor, back | `0b461cd4d5837e6c78ffe206fd3fb269235a3e964754f082dcc41a034076b3eb` | 4019166 |
+| silent | 2 changes, and an auditor who never came | none | the sponsor, back | `53ae1de0d79d4d94ad2a884287a6dfbde6236f6b5b4988419b11b2c1864035c3` | 4020543 |
+| the week | 5 changes, an auditor who never came, and nobody presses pay | none | **nobody yet.** From 2027-01-03 it can go back to the sponsor | not yet | |
+
+We also sent four forgeries: a change by a stranger, an honest change with part of its proof wiped, and twice a made-up "reached" by a stranger. Preprod's node refused all four (`1010 Invalid Transaction, Custom error: 115`). A refused transaction leaves nothing on the chain, so for these you have only our word. The same goes for 751 and 749: the chain shows no amounts.
+
+The run has taken 40 transactions and 49.403 DUST so far. [All 40, and the eight contracts](evidence/preprod-1227/transactions.md), are in `evidence/`.
+
+To look a payment up, put its hash behind `https://midnight-preprod.subscan.io/extrinsic/0x`. Dates here are Pacific time and Subscan shows UTC, so some of them say 2026-12-28 there. Midnight's own public indexer for Preprod is switched off, so the `curl` line further down works for Preview only, and `./round.sh check` can't read Preprod yet.
+
 ## What passed on Preview
 
 Three rounds, each with a pot of 10 tNIGHT. All ended as designed, and the pots are empty now.
@@ -121,7 +142,7 @@ Three rounds, each with a pot of 10 tNIGHT. All ended as designed, and the pots 
 
 The amounts are in `preview/story.mjs`, because we played everybody. The chain shows none of them, so 751 and 749 are our word.
 
-The way back after a week has not run on Preview. It has only run on a [local chain whose clock we moved](evidence/local-1224/way-back.txt), there also after a goal that was reached.
+The way back after a week has not run on Preview, and on Preprod it is still waiting. So far it has only run on a [local chain whose clock we moved](evidence/local-1224/way-back.txt), there also after a goal that was reached.
 
 We also sent three forgeries: a change by a stranger, an honest change with part of its proof wiped, and a made-up "reached" by a stranger. Preview's node refused all three (`1010 Invalid Transaction, Custom error: 115`). A refused transaction leaves nothing on the chain, so for these three you have only our word.
 
@@ -163,7 +184,7 @@ Some of the tests run the whole check on rounds and pots that lie and on 77 chan
 
 This needs a proof server 9.0.2 on port 6300. `./round.sh new` starts one if there is none. `./gate.sh node sweep.mjs` plants bugs in the contract and checks that the tests notice them; it takes much longer.
 
-The runs on the ledger library don't check contract proofs: that library accepts a damaged one. Only a real node shows that a forged answer is refused, which is why the Preview run tried it.
+The runs on the ledger library don't check contract proofs: that library accepts a damaged one. Only a real node shows that a forged answer is refused, which is why the runs on Preview and Preprod tried it.
 
 ## Licence
 
